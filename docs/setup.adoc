@@ -1,0 +1,93 @@
+= AI開発環境の基本構成
+:toc: right
+:author: nakayama.h
+:version-label: 1.0.0
+:doctype: book
+
+Windows 11＋WSL 2＋Ubuntu 24.04 LTSを基本環境として、構築する
+
+== AI開発環境の基本構成
+
+2つのCopilotの役割を明確に分離します。
+
+[]
+.役割分担
+|===
+|項目|使用ツール|主な役割
+
+|要件定義|MS365 Copilot|要件整理・仕様策定
+|基本設計|MS365 Copilot|アーキテクチャ設計
+|詳細設計|MS365 Copilot|インターフェース・処理設計
+|コーディング|GitHub Copilot|コード生成・補完
+|コードレビュー|GitHub Copilot|コードの問題点の検出支援
+|テスト|GitHub Copilot|テストコード生成
+|ドキュメント|MS365 Copilot|設計書・運用手順書
+|ソース管理|GitHub|バージョン管理
+|===
+
+両Copilotの情報は自動的に同期されるわけではありません。
+
+そのため、GitHubリポジトリ内のMarkdownやAsciiDocを共通の情報源として利用します。
+
+== 開発環境の構成
+
+これまでの環境構築方針を引き継ぎます。
+
+[]
+.開発環境の構成
+|===
+|レイヤー|構成
+
+|OS|Windows 11 26H2
+|エディター|Visual Studio Code
+|Linux環境|WSL 2
+|ディストリビューション|Ubuntu 24.04 LTS
+|言語|Python
+|Webフレームワーク|FastAPI
+|フロントエンド|Tailwind CSS＋Alpine.js
+|アーキテクチャ|Clean Architecture＋DI
+|AI設計支援|Microsoft 365 Copilot Personal
+|AI実装支援|GitHub Copilot Free
+|バージョン管理|Git＋GitHub
+|===
+
+VS CodeのWSL拡張を使用すれば、Windows側のVS CodeからUbuntu内の開発環境を直接操作できます。
+https://support.microsoft.com/ja-jp/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions[VisualStudio]
+
+== Copilotの利用範囲と制約
+
+2026年12月28日時点の公式情報です。
+
+Microsoft 365 Copilot Personal::
++
+--
+* チャットや深い推論を利用可能
+* WordなどのMicrosoft 365アプリでAI機能を利用可能
+* Researcher、Analystは対象外
+* 利用機能ごとに制限あり
+
+出典：Microsoft公式（2026年12月更新）
+https://support.microsoft.com/ja-jp/microsoft-365-copilot/ai-credits-and-limits-for-microsoft-365-subscriptions[Microsoft]
+
+--
+
+GitHub Copilot Free::
++
+--
+* VS Codeでコード補完・チャットを利用可能
+* AIクレジットの月間利用枠あり
+* モデル選択はAutoが基本
+* エージェント機能は制限付き
+* 無料プランの利用枠を超える場合は制限が発生
+
+
+出典：GitHub公式
+https://docs.github.com/copilot/concepts/billing/billing-for-individuals[GitHub Docs]
+https://docs.github.com/ja/copilot/get-started/plans[GitHub ドキュメント]
+--
+
+重要：::
+Microsoft 365 Personalの利用枠をGitHub Copilot Freeに移して使うことはできません。
+
+include::構築手順.adoc[leveloffset=+1]
+

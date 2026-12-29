@@ -1,0 +1,87 @@
+= Step-0 : 既存環境の確認
+
+== 既存環境の確認
+
+. Windows の環境確認
++
+--
+* Windows PowerShell7 で、次のワンライナーを実行。
+[PowerShell]
+----
+$PSVersionTable.PSVersion; wsl --list --verbose; code --version
+----
+
+[]
+.実行例
+----
+
+Major  Minor  Patch  PreReleaseLabel BuildLabel
+-----  -----  -----  --------------- ----------
+7      6      11
+  NAME                STATE           VERSION
+* Ubuntu-24.04.wsl    Running         2
+1.151.1
+5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+x64
+
+----
+--
+
+. Ubuntu環境の確認
++
+--
+* Windows PowerShell 7で、次のワンライナーを実行。
+
+[PowerShell]
+----
+wsl -d Ubuntu-24.04.wsl -- bash -lc 'git --version; python3 --version; command -v code; command -v git'
+----
+
+[]
+.実行例
+----
+git version 2.43.0
+Python 3.12.3
+/mnt/c/Users/nakay/AppData/Local/Programs/Microsoft VS Code/bin/code
+/usr/bin/git
+----
+--
+
+. 環境確認完了
++
+--
+[cols="1,1,1"]
+.環境確認完了（例）
+|===
+|項目 |バージョン |判定
+
+|PowerShell
+|7.6.11
+|OK
+
+|WSL
+|2
+|OK
+
+|Ubuntu
+|24.04 LTS
+|OK
+
+|Git（WSL）
+|2.43.0
+|OK
+
+|Python
+|3.12.3
+|OK
+
+|VS Code
+|1.151.1
+|OK
+
+|VS Code連携
+|コマンド検出済み
+|接続確認待ち
+|===
+
+--

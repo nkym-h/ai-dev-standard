@@ -1,0 +1,3 @@
+:doc-path: {user-home}/.asciidoc
+include::{doc-path}/doc/config.adoc[]
+:includedir: _includes

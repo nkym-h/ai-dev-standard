@@ -1,0 +1,20 @@
+= Step-1 : VS Code＋WSL連携
+
+== VS Code＋WSL連携
+
+. WSL接続確認
++
+--
+* Windows PowerShell7 で、次のワンライナーを実行。
+[PowerShell]
+----
+code --remote wsl+Ubuntu-24.04.wsl /home/<user>
+----
+
+* VS Code左下に以下が表示されることを確認
+** WSL: Ubuntu-24.04.wsl
+
+.実行例
+image::step-1-image-1.png[width="50%", align="center"]
+--
+

@@ -1,0 +1,30 @@
+= Step 7 : GitHubリポジトリの取得
+
+. GitHub CLIを使用する場合は、次のコマンドで認証します。
++
+--
+Ubuntu ターミナルで実行
+[Shell]
+----
+gh auth login
+----
+
+[]
+.実行例
+----
+? What account do you want to log into? GitHub.com
+? What is your preferred protocol for Git operations on this host? HTTPS
+? Authenticate Git with your GitHub credentials? Yes
+? How would you like to authenticate GitHub CLI? Login with a web browser
+
+! First copy your one-time code: E428-191D
+Press Enter to open github.com in your browser... 
+Created TensorFlow Lite XNNPACK delegate for CPU.
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+! Authentication credentials saved in plain text
+✓ Logged in as nkym-h
+----
+
+--

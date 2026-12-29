@@ -1,0 +1,55 @@
+= 構築手順 : AI開発環境
+
+次の手順で構築します。
+
+2026年12月28日時点で確認したMicrosoft・GitHubの公式情報を基準にします。
+
+. 構築方針
++
+--
+[cols="1,2"]
+.構築方針
+|===
+|項目|構成
+
+|Windows|Windows 11
+|Windows側|PowerShell 7、VS Code
+|Linux側|WSL 2＋Ubuntu 24.04 LTS
+|開発ツール|Git、PythonなどをWSL側に配置
+|AI設計支援|Microsoft 365 Copilot Personal
+|AI実装支援|GitHub Copilot Free
+|リポジトリ|nkym-h/windows11
+|AIエージェント|VS CodeのAgentモード
+|コード補完|意図的に無効
+|===
+
+[cols="1,3,2"]
+.責務分担
+|===
+|Step|内容|管理対象
+
+|0～3|Windows 11＋WSL 2の初期構築|windows11
+|4～6|Ubuntu開発環境・VS Code連携・Copilot設定|Ansible
+|7|GitHubリポジトリ取得|本手順
+|8|AI開発ルール設定|本手順
+|9|AI開発ワークフロー検証|本手順
+|===
+--
+
+== Step 0～3：Windows環境の構築
+
+Windows11の初期構築
+
+* PowerShell7 インストール
+* WSL2 インストール
+* VSCode インストール
+* Ansible 起動
+
+== Step 4～6：Ubuntu開発環境の構築
+
+Ubuntu-24.04LTS（26.04LTS） の初期構築
+
+
+include::構築手順/step-7.adoc[leveloffiset=+1]
+include::構築手順/step-8.adoc[leveloffiset=+1]
+include::構築手順/step-9.adoc[leveloffiset=+1]
