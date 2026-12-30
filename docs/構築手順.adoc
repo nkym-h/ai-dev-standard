@@ -30,9 +30,9 @@
 
 |0～3|Windows 11＋WSL 2の初期構築|windows11
 |4～6|Ubuntu開発環境・VS Code連携・Copilot設定|Ansible
-|7|GitHubリポジトリ取得|本手順
-|8|AI開発ルール設定|本手順
-|9|AI開発ワークフロー検証|本手順
+|7|GitHub認証・リポジトリ取得|本手順
+|8|AI開発共通設定|本手順
+|9|AI開発環境の動作検証|本手順
 |===
 --
 
@@ -50,6 +50,6 @@ Windows11の初期構築
 Ubuntu-24.04LTS（26.04LTS） の初期構築
 
 
-include::構築手順/step-7.adoc[leveloffiset=+1]
-include::構築手順/step-8.adoc[leveloffiset=+1]
-include::構築手順/step-9.adoc[leveloffiset=+1]
+include::構築手順/step-7.adoc[leveloffset=+1]
+include::構築手順/step-8.adoc[leveloffset=+1]
+include::構築手順/step-9.adoc[leveloffset=+1]

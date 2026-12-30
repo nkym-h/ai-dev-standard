@@ -1,4 +1,7 @@
-= Step 7 : GitHubリポジトリの取得
+= Step 7 : GitHub認証・リポジトリ取得
+
+== GitHub認証・リポジトリ取得
+=== GitHub認証の確認
 
 . GitHub CLIを使用する場合は、次のコマンドで認証します。
 +
@@ -6,18 +9,15 @@
 Ubuntu ターミナルで実行
 [Shell]
 ----
-gh auth login
+gh auth login --hostname github.com --git-protocol https --web
 ----
 
 []
 .実行例
 ----
-? What account do you want to log into? GitHub.com
-? What is your preferred protocol for Git operations on this host? HTTPS
 ? Authenticate Git with your GitHub credentials? Yes
-? How would you like to authenticate GitHub CLI? Login with a web browser
 
-! First copy your one-time code: E428-191D
+! First copy your one-time code: ????-????
 Press Enter to open github.com in your browser... 
 Created TensorFlow Lite XNNPACK delegate for CPU.
 ✓ Authentication complete.
@@ -28,3 +28,394 @@ Created TensorFlow Lite XNNPACK delegate for CPU.
 ----
 
 --
+
+=== リポジトリの取得
+
+[Shell]
+.リポジトリの取得
+----
+mkdir -p ~/github/repository
+cd ~/github/repository
+
+git clone https://github.com/<user>/<ripository>.git
+----
+
+=== Git設定の確認
+
+[Shell]
+----
+cd ~/github/repository/<ripository>
+
+git status --short
+git remote -v
+git branch --show-current
+----
+
+確認項目：::
+
+* 作業ツリーに未コミットの変更がない
+* origin が <user>/<repository> を参照する
+* 現在のブランチが表示される
+
+== ブランチ整備
+
+GitHub Flow を採用する。
+
+=== GitHub Flow とは
+
+GitHub Flow は、 main ブランチを中心に、ブランチ作成・開発・レビュー・マージを繰り返す。シンプルな開発ワークフローです。
+https://docs.github.com/ja/get-started/using-github/github-flow[GitHub Flow - GitHub]
+
+基本原則::
+* main は常に安定した状態に保つ。
+* 開発作業は専用ブランチで行う。
+* 変更はPull Request（PR）でレビューする。
+* テストとレビューを通過した変更をマージする。
+* マージ後は不要な作業ブランチを削除する。
+
+=== 開発の流れ
+
+GitHub公式の基本的な手順は次のとおりです。
+
+[cols="1,2,4"]
+|===
+|順序|工程|内容
+
+|1|Branch|main から作業ブランチを作成
+|2|Develop|コード変更・テスト・コミット
+|3|Push|GitHubへ変更を送信
+|4|Pull|Request	PRを作成
+|5|Review|コードレビュー・自動テスト
+|6|Merge|main へマージ
+|7|Cleanup|作業ブランチを削除
+|===
+
+本番環境へのデプロイは、プロジェクトの運用方針に従って実施します。
+
+
+=== GitHubフローの実践例
+
+例えば、現在取り組んでいる windows11 リポジトリで、新しいテストを追加する場合です。
+
+. ブランチ作成
++
+--
+[Shell]
+----
+git switch main
+git pull --ff-only origin main
+git switch -c feature/add-tests
+----
+--
+
+. 開発・コミット
++
+--
+[Shell]
+----
+git add .
+git commit -m "test: add setup tests"
+----
+--
+
+. GitHubへPush
++
+--
+[Shell]
+----
+git push -u origin feature/add-tests
+----
+--
+
+. Pull Request作成
++
+--
+GitHub上で次のPRを作成します。
+
+* Base：main
+* Compare：feature/add-tests
+
+[GitHub]
+.gh cli 例：Pull Request作成
+----
+gh pr create \
+  --base main \
+  --head docs/ai-development-setup \
+  --title "docs: AI開発環境の構築手順を追加" \
+  --body "AI開発環境の構築手順とCopilot設定を追加します。"
+----
+--
+
+. レビュー・テスト
++
+--
+* GitHub Actionsで自動テスト
+* コードレビュー
+* 問題があれば修正
+* 承認後にマージ
+
+[GitHub]
+.gh cli 例：PR確認
+----
+gh pr view --web
+----
+
+[GitHub]
+.gh cli 例：CLI上で確認する場合
+----
+gh pr view
+gh pr diff
+gh pr checks
+----
+
+[GitHub]
+.gh cli 例：マージ
+----
+gh pr merge --squash
+----
+--
+
+. ブランチ削除
++
+--
+[Shell]
+----
+git switch main
+git pull --ff-only origin main
+git branch -d feature/add-tests
+----
+--
+
+リモートブランチはGitHubのPR画面から削除できます。
+
+=== Git Flowとの違い
+
+GitHub FlowとGit Flowは異なる開発モデルです。
+
+[]
+|===
+|項目|GitHub Flow|Git Flow
+
+|基本ブランチ|main|main + develop
+|開発ブランチ|短期間|複数種類
+|リリース管理|シンプル|専用ブランチを利用
+|継続的デリバリー|適している|運用設計が必要
+|管理コスト|低い|比較的高い
+|===
+
+GitHub Flowは、CI/CDを利用した継続的な開発に適しています。
+
+== チーム開発での推奨構成
+
+GitHub Flowを基本とし、Issue・作業ブランチ・Pull Request・CI・レビューを必須とする運用を推奨します。
+
+チーム開発へ移行できるよう、GitHub CLI、GitHub Copilot、Gitサブモジュールを前提に整理します。
+
+=== 基本方針
+
+[cols="1,2"]
+.基本方針
+|===
+|項目|運用ルール
+
+|開発方式|GitHub Flow
+|ソース管理|GitHub
+|開発単位|Issue
+|ブランチ|1作業につき1ブランチ
+|コード変更|Pull Request必須
+|レビュー|作成者以外が承認
+|品質確認|CI成功必須
+|マージ|Squash Mergeを基本
+|リリース|mainからタグ付け
+|AI利用|GitHub Copilotによる開発支援
+|===
+
+=== ブランチ運用
+
+**mainは常に安定した状態を維持します。**
+
+[cols="1,2"]
+|===
+|ブランチ|用途
+
+|main|安定版
+|feature/*|新機能
+|fix/*|不具合修正
+|docs/*|ドキュメント
+|test/*|テスト追加・修正
+|chore/*|設定・保守作業
+|===
+
+運用ルール：::
+
+* mainへの直接Pushを禁止する。
+* mainから作業ブランチを作成する。
+* 原則として1ブランチ1Issueとする。
+* 作業ブランチは短期間で完了させる。
+* PRマージ後に作業ブランチを削除する。
+* Force Pushは原則禁止する。
+
+=== Issue運用
+
+すべての変更はIssueから開始します。
+
+Issueには以下を記載します。
+
+* 目的・背景
+* 要件
+* 対象範囲
+* 対象外
+* 完了条件
+* テスト条件
+* 関連Issue・PR
+
+--
+提案：::
+IssueテンプレートをGitHubで管理し、記載漏れを防ぎます。
+--
+
+=== Pull Request運用
+PR作成時には以下を必須とします。
+
+* 関連Issue
+* 変更概要
+* 変更対象ファイル
+* 影響範囲
+* テスト内容と結果
+* 未検証事項
+* レビュー時の注意点
+
+マージ条件：::
++
+--
+. CIが成功している。
+. 作成者以外のレビュー承認がある。
+. 未解決の重大な指摘がない。
+. コンフリクトがない。
+. 必要なドキュメントが更新されている。
+--
+
+=== GitHubの強制設定
+
+[cols="2,1"]
+.対象：main
+|===
+|設定|推奨値
+
+|Require pull request|ON
+|Required approvals|1
+|Require status checks|ON
+|Require conversation resolution|ON
+|Block force pushes|ON
+|Restrict deletions|ON
+|Require linear history|ON
+|===
+
+個人開発時はレビュー承認数を0とし、チーム移行時に1以上へ変更します。
+
+なお、GitHub FreeではPublicリポジトリに対してBranch ProtectionやRulesetsを利用できます。Privateリポジトリでは対応する有料プランが必要です。
+
+=== CI・テスト運用
+
+すべてのPRで、対象プロジェクトに適した自動検証を実行します。
+
+* 静的解析
+* UnitTest
+* Integration Test
+* セキュリティ検査
+* ドキュメント検証
+
+E2Eテストは、プロジェクトの性質に応じて必須条件を定義します。
+****
+重要：::
+テスト未実施やCI失敗を、AIの判断だけで成功扱いにしません。
+****
+
+=== AI開発運用
+
+GitHub Copilot Agentを利用する場合、次のルールを適用します。
+--
+. AIが作業前に既存仕様を確認する。
+. AIが実装計画を提示する。
+. 人間が計画を確認する。
+. AIが作業ブランチで実装する。
+. AIがテストを生成・実行する。
+. 人間が差分をレビューする。
+. PRを作成し、通常のレビューを受ける。
+. 承認後にマージする。
+--
+****
+**AIによる変更も、人間が作成した変更と同じ品質基準で管理します。**
+****
+
+=== Gitサブモジュール運用
+
+technicalsの構成を前提とします。
+--
+. 各サブモジュールは独立したGitリポジトリとして管理する。
+. サブモジュール内の変更は、そのリポジトリでPRを作成する。
+. サブモジュールのPRをマージした後、親リポジトリで参照コミットを更新する。
+. 親リポジトリ側でもPRを作成する。
+. 親の参照コミット更新は、子の変更が検証済みであることを条件とする。
+. Copilot指示ファイルは当面、各リポジトリで独立管理する。
+--
+
+=== 権限管理
+--
+[cols="1,2"]
+|===
+|役割|権限・責務
+
+|管理者|リポジトリ設定、権限、保護ルール
+|リーダー|技術方針、レビュー、マージ判断
+|開発メンバー|Issue対応、実装、テスト、PR
+|AIエージェント|許可された範囲の開発支援
+|===
+管理者権限は必要最小限とします。
+--
+
+=== 導入順序
+--
+提案：::
+次の順序で整備します。
+
+. GitHub Flowの運用規約を文書化
+. Issueテンプレート作成
+. PRテンプレート作成
+. mainの保護設定
+. GitHub ActionsによるCI構築
+. レビュー運用開始
+. AIエージェントの実装・テスト検証
+. サブモジュール連携検証
+
+****
+最終提案：::
+**GitHub Flow＋PR必須＋CI必須＋レビュー必須を標準運用とします。**
+****
+--
+
+==== Step 1：GitHub Flow運用規約
+
+最初に運用ルールを文書化します。
+
+[]
+.作成ファイル
+----
+docs/development/
+└── github-flow.adoc
+----
+
+==== Step 2：Issueテンプレート
+
+GitHub標準のIssue Formsを利用します。
+
+[]
+.作成ファイル
+----
+.github/
+└── ISSUE_TEMPLATE/
+    ├── feature.yml
+    ├── bug.yml
+    ├── task.yml
+    └── config.yml
+----
