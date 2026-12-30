@@ -1,0 +1,3 @@
+[submodule "tools/standard"]
+	path = tools/standard
+	url = https://github.com/nkym-h/standard.git
